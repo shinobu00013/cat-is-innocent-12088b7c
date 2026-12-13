@@ -270,17 +270,18 @@ def draw():
     # the string loops right around the tail tip, then the chain
     # dangles, lands, and snakes across the floor in one unbroken line
     # of links, each touching the next, ending curled up at the right.
-    cv.arc(700, 606, 34, 34, math.pi * 0.9, math.pi * 2.15, 6, STRING)
-    cv.curve((712, 632), (730, 680), (706, 706), (718, 728), 6, STRING)
+    cv.arc(702, 608, 40, 40, math.pi * 0.85, math.pi * 2.2, 10, STRING)
+    cv.ellipse(714, 644, 15, 15, STRING)  # the knot, snug on the tail tip
+    cv.curve((714, 648), (736, 686), (710, 706), (720, 722), 9, STRING)
     links = [
-        (724, 782, 1.30),    # dangling from the tail tip
+        (728, 776, 1.30),    # dangling from the tail tip
         (664, 878, 0.85),    # swinging down in front of the haunch
         (762, 934, 0.22),    # landing and snaking across the foreground
         (874, 926, -0.12),
         (960, 856, -0.78),   # last link curling up at the frame's edge
     ]
-    pts = [(718, 728)] + [(x, y) for x, y, _ in links]
-    cv.polyline(pts, 6, STRING)
+    pts = [(720, 722)] + [(x, y) for x, y, _ in links]
+    cv.polyline(pts, 8, STRING)
     for x, y, rot in links:
         sausage_link(cv, x, y, rot)
     return cv
